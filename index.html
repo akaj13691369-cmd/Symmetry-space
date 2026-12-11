@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ماموریت فضایی تقارن</title>
+<meta name="claude:search" content="بازی آموزشی با تم فضایی برای دانش‌آموزان پایه دوم دبستان. فضانورد کوچولو مثلث‌های کوچک را روی صفحهٔ شطرنجی نورانی قرینه می‌کند، شمارهٔ ۱ و ۲ و ۳ را جای درست می‌گذارد و خودش گوشه‌ها را به هم وصل می‌کند. ستاره، صدا، کارنامه و هفت سیاره.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#eaf2ff;--card:rgba(14,20,58,.78);--line:rgba(120,200,255,.3);--axis:#ff5dd8;--c1:#ff5d73;--c2:#ffd23f;--c3:#3ddc97;--orig:#ffb347;--mir:#4dd8ff;--ok:#3ddc97;--bad:#ff6b6b;--btn:#ffd23f;--btnink:#2a1a00;--soft:rgba(255,255,255,.14);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;display:flex;justify-content:center;background:radial-gradient(ellipse at 15% 0%,#43309b 0,transparent 55%),radial-gradient(ellipse at 95% 100%,#0e6a9a 0,transparent 50%),#0a0d2a}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 160px 130px,#ffe9a6,transparent),radial-gradient(1.5px 1.5px at 50px 140px,#bfe3ff,transparent);background-size:190px 170px;animation:tw 5s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;width:280px;height:280px;border-radius:50%;left:-110px;bottom:-110px;pointer-events:none;background:radial-gradient(circle at 35% 30%,#ff9a6b,#c2417c 60%,#4a1c6b);opacity:.6}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+main{position:relative;z-index:1;width:100%;max-width:560px;padding:12px 12px 28px}
+[hidden]{display:none!important}
+h1{font-size:1.25rem;font-weight:900;margin:4px 0 2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lvl{background:var(--soft);border-radius:99px;padding:3px 14px;font-size:.9rem;font-weight:700}
+.task{margin:6px 0 8px;line-height:1.7}
+.board{background:rgba(5,8,34,.85);border:2px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 0 30px rgba(77,216,255,.2);touch-action:manipulation}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+text{font-family:"Vazirmatn",Tahoma,sans-serif}
+.nums{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.nums button{width:60px;height:60px;border-radius:50%;border:3px solid transparent;font:900 1.7rem "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.nums button.sel{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 0 18px currentColor}
+.nums button.done{opacity:.45}
+.mw{display:flex;gap:10px;align-items:stretch;margin-top:6px}
+.av{font-size:2.2rem;align-self:center}
+.msg{flex:1;min-height:4em;background:var(--card);border-radius:14px;padding:10px 12px;line-height:1.7;border-inline-start:6px solid var(--soft)}
+.msg.ok{border-color:var(--ok)}.msg.bad{border-color:var(--bad)}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button,.bigbtn{font:700 1rem "Vazirmatn",Tahoma,sans-serif;border-radius:14px;border:0;padding:12px;cursor:pointer;min-height:48px;background:var(--soft);color:var(--ink)}
+.row button.on{outline:3px solid var(--axis)}
+#act,.bigbtn{background:var(--btn);color:var(--btnink);font-weight:900}
+#act{flex:1;font-size:1.15rem}
+.bigbtn{font-size:1.4rem;padding:14px 34px;min-height:56px;margin:6px;box-shadow:0 0 22px rgba(255,210,63,.45)}
+.bigbtn.alt{background:var(--soft);color:var(--ink);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--axis);outline-offset:2px}
+.screen{text-align:center;padding-top:7vh}
+.hero{font-size:3.4rem}
+.float{display:inline-block;animation:fl 3s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-14px) rotate(6deg)}}
+.big{font-size:2rem;font-weight:900;margin:8px 0;text-shadow:0 0 18px rgba(255,210,63,.6)}
+.screen label{display:block;font-weight:700;margin:20px 0 8px}
+.screen input{width:100%;max-width:320px;font:700 1.3rem "Vazirmatn",Tahoma,sans-serif;text-align:center;padding:12px;border-radius:14px;border:3px solid var(--line);background:rgba(5,8,34,.85);color:var(--ink)}
+.err{color:var(--bad);min-height:1.6em;font-weight:700}
+.rep{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin:14px 0}
+.rep td{padding:10px;border-bottom:1px solid var(--soft)}
+.star{position:fixed;top:-40px;z-index:50;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#flash{position:fixed;inset:0;background:var(--bad);opacity:0;pointer-events:none;z-index:40}
+#flash.on{animation:fx .5s}
+@keyframes fx{0%{opacity:.4}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){body::before,.float{animation:none}.star{animation-duration:4s}.shake{animation:none}}
+</style>
+</head>
+<body>
+<main id="start" class="screen">
+  <div class="hero" aria-hidden="true"><span class="float">🚀</span> 🪐</div>
+  <h1 class="big">ماموریت فضایی تقارن</h1>
+  <p>به فضانورد کمک کن مثلث‌ها را قرینه کند و ستاره جمع کن!</p>
+  <label for="nm">اسم فضانوردت چیست؟</label>
+  <input id="nm" maxlength="20" autocomplete="off">
+  <div id="nmerr" class="err"></div>
+  <button id="go" class="bigbtn">شروع کن</button>
+</main>
+<main id="game" hidden>
+  <div class="top"><h1 id="ttl"></h1><span class="lvl" id="lvl"></span></div>
+  <p class="task" id="task"></p>
+  <div class="board"><svg id="svg" role="img" aria-label="صفحهٔ شطرنجی فضایی"></svg></div>
+  <div class="nums" id="nums"></div>
+  <div class="mw"><span class="av" aria-hidden="true">👨‍🚀</span><div class="msg" id="msg" aria-live="polite"></div></div>
+  <div class="row">
+    <button id="help">کمک: شمردن خانه‌ها</button>
+    <button id="clear">پاک کن</button>
+    <button id="act"></button>
+  </div>
+</main>
+<main id="report" class="screen" hidden></main>
+<div id="flash"></div>
+<script>
+const C=50, COL=['','var(--c1)','var(--c2)','var(--c3)'], INK=['','#fff','#2a1a00','#06241a'];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+// هر مثلث اندازهٔ نصف یک خانه است: یک خانهٔ شطرنجی که با قطر بریده شده
+const LEVELS=[
+ {W:8,H:6,ax:'V',a:4,pl:['ماه','🌕'],pts:[[1,2],[2,2],[1,3]]},
+ {W:8,H:6,ax:'V',a:4,pl:['مریخ','🔴'],pts:[[3,1],[3,2],[2,2]]},
+ {W:8,H:6,ax:'V',a:4,pl:['زحل','🪐'],pts:[[5,3],[6,3],[6,4]]},
+ {W:8,H:6,ax:'V',a:4,pl:['مشتری','🟠'],pts:[[4,2],[3,2],[4,3]]},
+ {W:6,H:8,ax:'H',a:4,pl:['اورانوس','🔵'],pts:[[1,1],[2,1],[2,2]]},
+ {W:6,H:8,ax:'H',a:4,pl:['نپتون','🌀'],pts:[[3,5],[3,6],[4,6]]},
+ {W:6,H:8,ax:'H',a:4,pl:['پلوتون','🌑'],pts:[[2,3],[3,3],[3,4]]},
+ {W:8,H:6,ax:'V',a:4,pl:['خورشید','☀️'],pts:[[1,1],[3,1],[2,3]]},
+ {W:6,H:8,ax:'H',a:4,pl:['راه شیری','🌌'],pts:[[1,4],[4,5],[2,7]]}
+];
+let li=0,placed,status,sel,stage,help,edges,pick,AC,name='',mist=[];
+const $=id=>document.getElementById(id);
+const L=()=>LEVELS[li];
+const mir=p=>L().ax==='V'?[2*L().a-p[0],p[1]]:[p[0],2*L().a-p[1]];
+const px=v=>(v+1)*C;
+function say(t,c){const m=$('msg');m.textContent=t;m.className='msg '+(c||'')}
+
+function start(){
+  placed={};status={};sel=1;stage=0;help=false;edges=[];pick=null;
+  const l=L();
+  $('ttl').textContent=l.pl[1]+' سیارهٔ '+l.pl[0];
+  $('lvl').textContent='مرحلهٔ '+fa(li+1)+' از '+fa(LEVELS.length);
+  $('task').textContent=(l.ax==='V'?'خط تقارن عمودی است.':'خط تقارن افقی است.')+' قرینهٔ هر گوشهٔ مثلث را آن طرف خط پیدا کن.';
+  const onAxis=l.pts.some(p=>(l.ax==='V'?p[0]:p[1])===l.a);
+  say(li===0?'اول یک عدد را انتخاب کن. بعد روی صفحه، جای قرینهٔ همان عدد را بزن.':(onAxis?'نکته: نقطه‌ای که روی خط است، قرینه‌اش خودش است.':'قرینهٔ ۱ و ۲ و ۳ را پیدا کن.'),'');
+  render();
+}
+
+function render(){
+  const l=L(),W=l.W,H=l.H,vw=(W+2)*C,vh=(H+2)*C;
+  $('svg').setAttribute('viewBox','0 0 '+vw+' '+vh);
+  let h='';
+  for(let i=0;i<=W;i++)h+=`<line x1="${px(i)}" y1="${px(0)}" x2="${px(i)}" y2="${px(H)}" stroke="var(--line)" stroke-width="1.5"/>`;
+  for(let j=0;j<=H;j++)h+=`<line x1="${px(0)}" y1="${px(j)}" x2="${px(W)}" y2="${px(j)}" stroke="var(--line)" stroke-width="1.5"/>`;
+  for(let i=0;i<=W;i++)for(let j=0;j<=H;j++)h+=`<circle cx="${px(i)}" cy="${px(j)}" r="2.5" fill="#7fd0ff" opacity=".6"/>`;
+  const ax='stroke="var(--axis)" stroke-width="5" stroke-dasharray="11 8" stroke-linecap="round" style="filter:drop-shadow(0 0 6px var(--axis))"';
+  if(l.ax==='V')h+=`<line x1="${px(l.a)}" y1="${px(0)-14}" x2="${px(l.a)}" y2="${px(H)+14}" ${ax}/><text x="${px(l.a)}" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="var(--axis)">خط تقارن</text>`;
+  else h+=`<line x1="${px(0)-14}" y1="${px(l.a)}" x2="${px(W)+14}" y2="${px(l.a)}" ${ax}/><text x="${px(W)+8}" y="${px(l.a)-10}" text-anchor="end" font-size="15" font-weight="700" fill="var(--axis)">خط تقارن</text>`;
+  const poly=ps=>ps.map(p=>px(p[0])+','+px(p[1])).join(' ');
+  h+=`<polygon points="${poly(l.pts)}" fill="rgba(255,179,71,.3)" stroke="var(--orig)" stroke-width="3.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 7px var(--orig))"/>`;
+  // خط‌هایی که دانش‌آموز کشیده
+  edges.forEach(k=>{const [a,b]=k.split('-'),p=placed[a],q=placed[b];
+    h+=`<line x1="${px(p[0])}" y1="${px(p[1])}" x2="${px(q[0])}" y2="${px(q[1])}" stroke="var(--mir)" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 7px var(--mir))"/>`});
+  if(stage===2){h+=`<polygon points="${poly([1,2,3].map(n=>placed[n]))}" fill="rgba(77,216,255,.3)" stroke="none"/>`}
+  if(help&&stage===0){
+    const o=l.pts[sel-1],ai=l.ax==='V'?0:1,d=Math.abs(o[ai]-l.a),sg=Math.sign(l.a-o[ai]);
+    if(d>0){
+      const e=l.ax==='V'?[l.a,o[1]]:[o[0],l.a];
+      h+=`<line x1="${px(o[0])}" y1="${px(o[1])}" x2="${px(e[0])}" y2="${px(e[1])}" stroke="${COL[sel]}" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>`;
+      for(let k=1;k<=d;k++){
+        const mx=l.ax==='V'?px(o[0]+sg*(k-.5)):px(o[0])+22,my=l.ax==='V'?px(o[1])-10:px(o[1]+sg*(k-.5))+6;
+        h+=`<text x="${mx}" y="${my}" text-anchor="middle" font-size="18" font-weight="900" fill="${COL[sel]}">${fa(k)}</text>`;
+      }
+    }
+  }
+  l.pts.forEach((p,i)=>{h+=badge(p,i+1)});
+  for(const n in placed){
+    const p=placed[n];
+    if(pick==n)h+=`<circle cx="${px(p[0])}" cy="${px(p[1])}" r="23" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/>`;
+    h+=badge(p,+n,stage===0?(status[n]?'✓':'✕'):'',status[n]);
+  }
+  $('svg').innerHTML=h;
+  $('nums').innerHTML=[1,2,3].map(n=>`<button style="background:${COL[n]};color:${INK[n]}" class="${sel===n?'sel':''} ${status[n]?'done':''}" data-n="${n}" aria-label="عدد ${fa(n)}">${fa(n)}</button>`).join('');
+  $('nums').style.display=stage===0?'flex':'none';
+  $('help').classList.toggle('on',help);
+  $('help').style.display=stage===0?'':'none';
+  $('clear').style.display=stage===2?'none':'';
+  $('clear').textContent=stage===1?'پاک کردن خط‌ها':'پاک کن';
+  const a=$('act');a.style.display=stage===2?'':'none';
+  a.textContent=li===LEVELS.length-1?'کارنامه را ببین':'سیارهٔ بعدی 🚀';
+}
+function badge(p,n,mark,ok){
+  const x=px(p[0]),y=px(p[1]);
+  let h=`<circle cx="${x}" cy="${y}" r="16" fill="${COL[n]}" stroke="#0a0d2a" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="19" font-weight="900" fill="${INK[n]}">${fa(n)}</text>`;
+  if(mark)h+=`<circle cx="${x+14}" cy="${y-14}" r="9" fill="${ok?'var(--ok)':'var(--bad)'}" stroke="#0a0d2a" stroke-width="2"/><text x="${x+14}" y="${y-9}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${mark}</text>`;
+  return h;
+}
+
+$('svg').addEventListener('pointerdown',e=>{
+  if(stage===2)return;
+  const r=$('svg').getBoundingClientRect(),l=L();
+  const fx=((e.clientX-r.left)/r.width*(l.W+2))-1,fy=((e.clientY-r.top)/r.height*(l.H+2))-1;
+  if(stage===0){
+    const gx=Math.round(fx),gy=Math.round(fy);
+    if(gx<0||gy<0||gx>l.W||gy>l.H)return;
+    place(gx,gy);
+  }else{
+    let best=0,bd=.8;
+    for(const n in placed){const d=Math.hypot(placed[n][0]-fx,placed[n][1]-fy);if(d<bd){bd=d;best=+n}}
+    if(best)connect(best);
+  }
+});
+function place(gx,gy){
+  const l=L(),n=sel,o=l.pts[n-1],m=mir(o),ai=l.ax==='V'?0:1;
+  const p=[gx,gy];placed[n]=p;
+  const dO=Math.abs(o[ai]-l.a),dP=Math.abs(p[ai]-l.a);
+  const sideO=Math.sign(o[ai]-l.a),sideP=Math.sign(p[ai]-l.a);
+  let ok=false,t='',N=fa(n);
+  if(p[0]===m[0]&&p[1]===m[1]){
+    ok=true;t=dO===0?'آفرین! نقطهٔ '+N+' روی خط بود، پس قرینه‌اش خودش است.':'آفرین! قرینهٔ نقطهٔ '+N+' درست است.';
+  }else if(dO===0){
+    t='نقطهٔ '+N+' روی خط است. قرینهٔ آن همان نقطه است. روی خودش بزن.';
+  }else if(dP===0){
+    t='این نقطه روی خط است. قرینه باید آن طرف خط باشد، نه روی خط.';
+  }else if(sideP===sideO){
+    t='این نقطه هم‌طرف نقطهٔ '+N+' است. قرینه باید آن طرف خط باشد.';
+  }else if(dP!==dO){
+    t='نقطهٔ '+N+' تا خط '+fa(dO)+' خانه فاصله دارد. نقطهٔ تو '+fa(dP)+' خانه فاصله دارد.';
+  }else{
+    t='فاصله از خط درست است! ولی باید '+(l.ax==='V'?'هم‌ردیف':'هم‌ستون')+' نقطهٔ '+N+' باشد.';
+  }
+  status[n]=ok;
+  ok?cheer():oops();
+  if(ok){
+    const nx=[1,2,3].find(k=>!status[k]);
+    if(nx){sel=nx;say(t+' حالا عدد '+fa(nx)+'.','ok')}
+    else{stage=1;say(t+' حالا خودت نقطه‌ها را وصل کن: روی یک عدد بزن، بعد روی عدد دیگر.','ok')}
+  }else say(t,'bad');
+  render();
+}
+function connect(n){
+  if(!pick){pick=n;say('عدد '+fa(n)+' را انتخاب کردی. حالا روی عدد دیگری بزن تا وصل شوند.','');render();return}
+  if(pick===n){pick=null;say('انتخاب برداشته شد. دوباره یک عدد را بزن.','');render();return}
+  const k=Math.min(pick,n)+'-'+Math.max(pick,n);
+  if(edges.includes(k)){pick=null;say('این خط را قبلاً کشیدی. دو عدد دیگر را وصل کن.','');render();return}
+  edges.push(k);pick=null;tone(660,0,.15);
+  if(edges.length===3){stage=2;say('ماموریت انجام شد! مثلث قرینه را ساختی.','ok');cheer(true)}
+  else say('عالی! '+(edges.length===1?'دو خط دیگر مانده.':'یک خط دیگر مانده.'),'ok');
+  render();
+}
+$('nums').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||stage!==0)return;
+  sel=+b.dataset.n;render();
+});
+$('help').addEventListener('click',()=>{
+  help=!help;
+  if(help)say('عدد '+fa(sel)+' را از خط تقارن بشمار. همان‌قدر آن طرف خط برو.','');
+  render();
+});
+$('clear').addEventListener('click',()=>{
+  if(stage===1){edges=[];pick=null;say('خط‌ها پاک شد. دوباره وصل کن.','')}
+  else{placed={};status={};sel=1;say('پاک شد. دوباره امتحان کن.','')}
+  render();
+});
+$('act').addEventListener('click',()=>{
+  if(li===LEVELS.length-1){showReport();return}
+  li++;start();
+});
+
+function tone(f,t,d,type,v){if(!AC)return;try{const T=AC.currentTime+t,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(v||.2,T+.02);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d+.05)}catch(e){}}
+function rain(n){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='star';s.textContent=i%4?'⭐':'✨';s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.7+'s';s.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+function cheer(big){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.28));rain(big?36:14)}
+function oops(){
+  mist[li]++;
+  tone(190,0,.25,'sawtooth',.16);tone(130,.2,.4,'sawtooth',.16);
+  const b=document.querySelector('#game .board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+  const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+  if(navigator.vibrate)navigator.vibrate(150);
+}
+function show(id){['start','game','report'].forEach(k=>$(k).hidden=k!==id);window.scrollTo(0,0)}
+function newGame(){li=0;mist=LEVELS.map(()=>0);show('game');start()}
+$('go').addEventListener('click',()=>{
+  const v=$('nm').value.trim();
+  if(!v){$('nmerr').textContent='اول اسمت را بنویس.';$('nm').focus();return}
+  name=v;$('nmerr').textContent='';
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
+  tone(523,0,.2);tone(784,.12,.3);
+  newGame();
+});
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+function showReport(){
+  const st=mist.map(m=>m===0?3:m<=2?2:1),tot=st.reduce((a,b)=>a+b,0),max=st.length*3;
+  const msg=tot>=max*.85?'فرمانده فضایی شدی! تقارن را خیلی خوب بلدی.':tot>=max*.6?'فضانورد ماهری هستی! کمی تمرین دیگر و فرمانده می‌شوی.':'فضانورد شجاعی هستی! دوباره بازی کن تا قوی‌تر شوی.';
+  $('report').innerHTML='<div class="hero" aria-hidden="true">🏆</div><h1 class="big">کارنامهٔ فضانورد <span id="rn"></span></h1>'
+   +'<table class="rep">'+st.map((s,i)=>'<tr><td>'+LEVELS[i].pl[1]+' '+LEVELS[i].pl[0]+'</td><td>'+'⭐'.repeat(s)+'</td><td>'+(mist[i]?fa(mist[i])+' اشتباه':'بدون اشتباه')+'</td></tr>').join('')+'</table>'
+   +'<p><b>جمع ستاره‌ها: '+fa(tot)+' از '+fa(max)+'</b></p><p>'+msg+'</p>'
+   +'<button class="bigbtn" id="again">دوباره بازی کن</button><button class="bigbtn alt" id="newname">اسم جدید</button>';
+  $('rn').textContent=name;
+  $('again').addEventListener('click',newGame);
+  $('newname').addEventListener('click',()=>{$('nm').value='';show('start')});
+  show('report');rain(40);[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.12,.3));
+}
+show('start');
+</script>
+</body>
+</html>
